@@ -12,6 +12,11 @@ MODULE = "checks.remotesettings.firefox_sync"
 @pytest.fixture
 def mocked_driver():
     with mock.patch(f"{MODULE}.webdriver.Firefox") as mocked:
+        mocked.return_value.capabilities = {
+            "browserVersion": "148.0a1",
+            "moz:buildID": "20261130093512",
+            "moz:geckodriverVersion": "0.36.0",
+        }
         yield mocked.return_value
 
 
@@ -26,6 +31,8 @@ async def test_positive(mocked_driver):
 
     assert status is True
     assert data["inspect"] == {"serverTimestamp": 42}
+    assert data["firefox"] == "148.0a1 (20261130093512)"
+    assert data["geckodriver"] == "0.36.0"
     mocked_driver.set_script_timeout.assert_called_with(120)
     mocked_driver.quit.assert_called_once()
 
