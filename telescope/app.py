@@ -14,6 +14,7 @@ import sentry_sdk
 from aiohttp import web
 from sentry_sdk import capture_message
 from sentry_sdk.integrations.aiohttp import AioHttpIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 from termcolor import cprint
 
 from . import config, middleware, utils
@@ -544,7 +545,10 @@ def init_app(checks: Checks):
     sentry_sdk.init(
         dsn=config.SENTRY_DSN,
         environment=config.ENV_NAME,
-        integrations=[AioHttpIntegration()],
+        integrations=[
+            AioHttpIntegration(),
+            LoggingIntegration(event_level=logging.ERROR),
+        ],
     )
 
     app["telescope.cache"] = (
