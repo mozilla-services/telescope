@@ -5,6 +5,8 @@ With the `js` client, the output of `RemoteSettings.inspect()` is returned.
 With the `rust` client, the specified `collections` are synchronized using the
 shared Rust service, along with those registered by Firefox itself. The timestamp
 and number of records of every synchronized collection are returned.
+
+The versions of Firefox and geckodriver are returned too.
 """
 
 import asyncio
@@ -102,7 +104,14 @@ def sync_from_browser(
     try:
         driver.set_script_timeout(timeout_seconds)
         with driver.context(driver.CONTEXT_CHROME):
-            return driver.execute_async_script(script, *args)
+            result = driver.execute_async_script(script, *args)
+        ffx_version = driver.capabilities.get("browserVersion")
+        build_id = driver.capabilities.get("moz:buildID")
+        return {
+            **result,
+            "firefox": f"{ffx_version} ({build_id})",
+            "geckodriver": driver.capabilities.get("moz:geckodriverVersion"),
+        }
     finally:
         driver.quit()
 
