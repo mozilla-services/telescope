@@ -37,7 +37,7 @@ dev = [
     "ty>=1.2.0",
 ]
 remotesettings = [
-    "cryptography>=50.0.2,<51.0.0",
+    "cryptography>=51.0.1,<52.0.0",
     "websockets>=17.4,<18.0",
     "beautifulsoup4>=4.15.0,<5.0.0",
     "autograph-utils<2.0.0,>=1.0.1",
