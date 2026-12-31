@@ -16,7 +16,7 @@ dependencies = [
     "google-cloud-bigquery>=3.47.2,<4.0.0",
     "redis>=8.2.1",
     "py-spy>=0.4.4",
-    "prometheus-client>=0.26.0",
+    "prometheus-client>=0.27.0",
 ]
 name = "telescope"
 version = "0"
@@ -31,10 +31,10 @@ dev = [
     "bandit<2.0.0,>=1.8.6",
     "types-toml>=0.10.8.20260518,<1.0.0",
     "types-termcolor<2.0.0,>=1.1.6",
-    "ruff>=0.17.7,<1.0.0",
+    "ruff>=0.17.8,<1.0.0",
     "detect-secrets<2.0.0,>=1.5.0",
     "pytest-xdist>=3.9.0",
-    "ty>=1.4.0",
+    "ty>=1.5.0",
 ]
 remotesettings = [
     "cryptography>=51.0.1,<52.0.0",
